@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Khảo sát định hướng nghề ERP Consultant</title>
+  <style>
+    :root{--bg:#0b1220;--card:#101a33;--text:#e7ecff;--muted:#a8b3d6;--accent:#6aa6ff;--danger:#ff6a6a;--ok:#67e8a5;--line:rgba(255,255,255,.08)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial; background:linear-gradient(180deg,#070b14 0%, #0b1220 60%, #060913 100%); color:var(--text)}
+    header{padding:20px 16px; border-bottom:1px solid var(--line); position:sticky; top:0; background:rgba(11,18,32,.9); backdrop-filter: blur(8px)}
+    header h1{margin:0;font-size:18px}
+    header p{margin:6px 0 0; color:var(--muted); font-size:13px}
+    .wrap{max-width:1050px;margin:0 auto;padding:16px}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:980px){.grid{grid-template-columns: 2fr 1fr;}}
+    .card{background:rgba(16,26,51,.85); border:1px solid var(--line); border-radius:14px; padding:14px; box-shadow: 0 10px 30px rgba(0,0,0,.25)}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    label{font-size:13px; color:var(--muted)}
+    input[type=text], input[type=password]{width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#0c1430; color:var(--text); outline:none}
+    input[type=text]:focus, input[type=password]:focus{border-color:rgba(106,166,255,.6); box-shadow:0 0 0 3px rgba(106,166,255,.12)}
+    button{cursor:pointer; border:1px solid var(--line); background:#0c1430; color:var(--text); padding:10px 12px;border-radius:10px; font-weight:600}
+    button:hover{border-color:rgba(106,166,255,.6)}
+    .primary{background:linear-gradient(90deg,#2f74ff,#6aa6ff); border-color:transparent}
+    .danger{background:rgba(255,106,106,.15); border-color:rgba(255,106,106,.35)}
+    .ok{background:rgba(103,232,165,.15); border-color:rgba(103,232,165,.35)}
+    .muted{color:var(--muted)}
+    .q{padding:12px 12px 10px; border-radius:12px; border:1px solid var(--line); margin:10px 0; background:rgba(12,20,48,.55)}
+    .q h3{margin:0 0 10px; font-size:15px}
+    .opt{display:flex; gap:10px; align-items:flex-start; padding:8px 8px; border-radius:10px; border:1px solid rgba(255,255,255,.06); margin:8px 0; background:rgba(255,255,255,.03)}
+    .opt:hover{border-color:rgba(106,166,255,.35)}
+    .badge{min-width:32px; height:28px; display:flex; align-items:center; justify-content:center; border-radius:8px; background:rgba(106,166,255,.12); color:#cfe1ff; font-weight:800}
+    .opt input{margin-top:4px}
+    .small{font-size:12px}
+    .footer{display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:space-between; margin-top:12px}
+    table{width:100%; border-collapse:collapse; font-size:12px}
+    th, td{border-bottom:1px solid var(--line); padding:8px; text-align:left; vertical-align:top}
+    th{color:#cfe1ff; font-weight:800}
+    .pill{display:inline-flex; align-items:center; gap:8px; padding:6px 10px; border-radius:999px; border:1px solid var(--line); background:rgba(12,20,48,.55)}
+    .hidden{display:none !important}
+    .warn{color:#ffd28a}
+    .note{font-size:12px; color:var(--muted); line-height:1.45}
+    .mono{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="row" style="justify-content:space-between; align-items:flex-start">
+      <div>
+        <h1>Khảo sát định hướng nghề ERP Consultant (ẩn ý đáp án – tự đảo A/B/C/D)</h1>
+        <p>Trả lời theo thực tế của bản thân. Mỗi câu sẽ được <b>trộn thứ tự đáp án</b> và <b>đảo nhãn A/B/C/D</b> để tránh tâm lý chọn A/B.</p>
+      </div>
+      <div class="row">
+        <button id="btnAdmin">Admin</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="grid">
+    <!-- Candidate panel -->
+    <div class="card" id="candidateCard">
+      <h2 style="margin:0 0 10px">Phần làm bài (Ứng viên)</h2>
+      <div class="row">
+        <div style="flex:1; min-width:220px">
+          <label>Họ tên / Mã ứng viên</label>
+          <input id="candidateName" type="text" placeholder="Ví dụ: Nguyễn Văn A / CAND-2026-04" />
+        </div>
+        <div style="flex:1; min-width:220px">
+          <label>Email (tuỳ chọn)</label>
+          <input id="candidateEmail" type="text" placeholder="name@email.com" />
+        </div>
+      </div>
+      <div class="note" style="margin:10px 0 0">
+        <span class="pill"><span>🧠</span><span>Gợi ý:</span><span class="muted">Không có đáp án “đúng tuyệt đối”. Hệ thống đánh giá theo xu hướng: <b>chủ động</b>, <b>chịu áp lực</b>, <b>logic</b>, <b>tiếp cận kỹ thuật</b>.</span></span>
+      </div>
+
+      <div id="questionContainer"></div>
+
+      <div class="footer">
+        <div class="note">Bấm <b>Nộp</b> để lưu kết quả vào máy này (local). Admin có thể xuất CSV để mở bằng Excel.</div>
+        <div class="row">
+          <button id="btnReset" class="danger">Làm lại</button>
+          <button id="btnSubmit" class="primary">Nộp bài</button>
+        </div>
+      </div>
+      <div id="submitMsg" class="note" style="margin-top:10px"></div>
+    </div>
+
+    <!-- Admin panel -->
+    <div class="card hidden" id="adminCard">
+      <h2 style="margin:0 0 10px">Bảng kết quả (Admin)</h2>
+
+      <div id="adminLogin">
+        <div class="note warn"><b>Lưu ý bảo mật:</b> Bản HTML này lưu dữ liệu ở <b>localStorage</b> trên thiết bị đang mở file. Mật khẩu admin chỉ để “chặn xem nhanh”, không thay thế hệ thống server. Nếu cần nhiều máy/đồng bộ, hãy dùng web app có backend.</div>
+        <div style="margin-top:10px">
+          <label>Mật khẩu admin</label>
+          <input id="adminPass" type="password" placeholder="Đổi ngay trong file: ADMIN_PASSWORD" />
+        </div>
+        <div class="row" style="margin-top:10px">
+          <button id="btnLogin" class="primary">Đăng nhập</button>
+          <button id="btnCloseAdmin">Đóng</button>
+        </div>
+        <div id="loginMsg" class="note" style="margin-top:8px"></div>
+      </div>
+
+      <div id="adminPanel" class="hidden">
+        <div class="row" style="justify-content:space-between">
+          <div class="pill"><span>📦</span><span>Tổng bản ghi:</span><b id="countSub">0</b></div>
+          <div class="row">
+            <button id="btnExport" class="ok">Xuất CSV (Excel)</button>
+            <button id="btnClear" class="danger">Xoá dữ liệu</button>
+            <button id="btnLogout">Đăng xuất</button>
+          </div>
+        </div>
+        <div style="margin-top:10px; overflow:auto; max-height:65vh">
+          <table id="resultTable">
+            <thead>
+              <tr>
+                <th>Thời gian</th>
+                <th>Ứng viên</th>
+                <th>Email</th>
+                <th>Điểm (ẩn)</th>
+                <th>Phân loại</th>
+                <th>Chi tiết lựa chọn</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="note" style="margin-top:10px">
+          <b>Cách đọc nhanh:</b> Điểm chỉ mang tính gợi ý. Nên xem thêm câu nào rơi vào nhóm <span class="warn">Giới hạn chịu đựng / né vùng khó / ngại kỹ thuật</span> để quyết định “fail fast”.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  // =====================
+  // CẤU HÌNH
+  // =====================
+  const ADMIN_PASSWORD = "ChangeMe!2026"; // <<< ĐỔI MẬT KHẨU Ở ĐÂY
+  const STORAGE_KEY = "erpSurveySubmissions_v1";
+
+  // =====================
+  // NGÂN HÀNG CÂU HỎI (18 câu)
+  // mỗi option có 'score' ẩn để admin tham khảo
+  // =====================
+  const QUESTIONS = [
+    {
+      id: 1,
+      text: "Bạn chọn nghề ERP Consultant vì lý do nào là chính?",
+      options: [
+        { text: "Muốn làm công việc có tính hệ thống và giải quyết vấn đề", score: 3 },
+        { text: "Nghề có lộ trình rõ ràng, học được nhiều thứ", score: 2 },
+        { text: "Phù hợp với nền tảng kinh doanh của bản thân", score: 1 },
+        { text: "Muốn thử sức ở môi trường mới", score: 0 },
+      ]
+    },
+    {
+      id: 2,
+      text: "Khi nghĩ về 2–3 năm tới, bạn ưu tiên điều gì nhất trong công việc?",
+      options: [
+        { text: "Trở nên giỏi chuyên môn cốt lõi", score: 3 },
+        { text: "Có hướng phát triển rõ ràng", score: 2 },
+        { text: "Tích lũy thêm kinh nghiệm, sau đó tính tiếp", score: 1 },
+        { text: "Giữ sự linh hoạt để không bị ràng buộc", score: 0 },
+      ]
+    },
+    {
+      id: 3,
+      text: "3 tháng đầu làm việc nếu gặp nhiều góp ý/sửa sai",
+      options: [
+        { text: "Là giai đoạn cần thiết để học nhanh", score: 3 },
+        { text: "Cần thời gian làm quen dần", score: 2 },
+        { text: "Phụ thuộc vào mức độ phù hợp thực tế", score: 1 },
+        { text: "Cần xem lại định hướng cá nhân", score: 0 },
+      ]
+    },
+    {
+      id: 4,
+      text: "Khi công việc chiếm nhiều thời gian hơn bạn dự tính",
+      options: [
+        { text: "Điều chỉnh lại lịch cá nhân", score: 3 },
+        { text: "Sắp xếp lại ưu tiên trong giai đoạn đầu", score: 2 },
+        { text: "Cố gắng cân bằng hai bên", score: 1 },
+        { text: "Mong có giới hạn rõ ràng hơn", score: 0 },
+      ]
+    },
+    {
+      id: 5,
+      text: "Khi được giao một đầu việc vượt kinh nghiệm hiện tại",
+      options: [
+        { text: "Nhận việc và chia nhỏ để xử lý", score: 3 },
+        { text: "Làm phần hiểu rõ trước", score: 2 },
+        { text: "Trao đổi lại phạm vi công việc", score: 1 },
+        { text: "Ưu tiên những phần mình chắc tay", score: 0 },
+      ]
+    },
+    {
+      id: 6,
+      text: "Khi tiếp cận một quy trình mới, bạn thường",
+      options: [
+        { text: "Cố gắng hiểu toàn cảnh trước", score: 3 },
+        { text: "Đi từng bước theo hướng dẫn", score: 2 },
+        { text: "Làm quen dần qua ví dụ", score: 1 },
+        { text: "Chờ khi có bức tranh rõ hơn", score: 0 },
+      ]
+    },
+    {
+      id: 7,
+      text: "Khi kết quả không đúng kỳ vọng",
+      options: [
+        { text: "Xem lại giả định ban đầu", score: 3 },
+        { text: "Soát lại từng bước đã làm", score: 2 },
+        { text: "Trao đổi để thống nhất cách hiểu", score: 1 },
+        { text: "Điều chỉnh theo cách đang được dùng", score: 0 },
+      ]
+    },
+    {
+      id: 8,
+      text: "Khi làm theo một quy trình có sẵn",
+      options: [
+        { text: "Muốn hiểu vì sao thiết kế vậy", score: 3 },
+        { text: "Hiểu các bước chính", score: 2 },
+        { text: "Chỉ cần làm đúng yêu cầu", score: 1 },
+        { text: "Tập trung kết quả cuối", score: 0 },
+      ]
+    },
+    {
+      id: 9,
+      text: "Với các khái niệm kỹ thuật mới (database, API, posting…)",
+      options: [
+        { text: "Tìm hiểu trước để có hình dung", score: 3 },
+        { text: "Xem ví dụ thực tế", score: 2 },
+        { text: "Nắm ở mức cần dùng", score: 1 },
+        { text: "Ưu tiên phần nghiệp vụ hơn", score: 0 },
+      ]
+    },
+    {
+      id: 10,
+      text: "Khi hệ thống phát sinh lỗi",
+      options: [
+        { text: "Muốn hiểu nguyên nhân gốc", score: 3 },
+        { text: "Biết cách xử lý phù hợp tình huống", score: 2 },
+        { text: "Làm theo hướng dẫn có sẵn", score: 1 },
+        { text: "Tập trung đảm bảo công việc tiếp tục", score: 0 },
+      ]
+    },
+    {
+      id: 11,
+      text: "Khi đọc tài liệu chuyên môn (tiếng Anh, thuật ngữ nhiều)",
+      options: [
+        { text: "Đọc chậm để hiểu bản chất", score: 3 },
+        { text: "Chọn phần liên quan để đọc sâu", score: 2 },
+        { text: "Dựa vào trao đổi thực tế nhiều hơn", score: 1 },
+        { text: "Ưu tiên học qua hướng dẫn trực tiếp", score: 0 },
+      ]
+    },
+    {
+      id: 12,
+      text: "Khi một đầu việc chưa đạt kết quả mong muốn",
+      options: [
+        { text: "Phân tích lại cách tiếp cận", score: 3 },
+        { text: "Trao đổi để điều chỉnh cách làm", score: 2 },
+        { text: "Thực hiện theo phương án an toàn hơn", score: 1 },
+        { text: "Chuyển sang hướng khác phù hợp hơn", score: 0 },
+      ]
+    },
+    {
+      id: 13,
+      text: "Với nhận xét phê bình từ khách hàng/leader",
+      options: [
+        { text: "Xem đó là phản hồi để cải thiện", score: 3 },
+        { text: "Ghi nhận và rút kinh nghiệm dần", score: 2 },
+        { text: "Cần thời gian để thích nghi", score: 1 },
+        { text: "Cân nhắc mức độ phù hợp của môi trường", score: 0 },
+      ]
+    },
+    {
+      id: 14,
+      text: "Điều khó duy trì nhất với bạn trong 1–2 năm đầu nghề",
+      options: [
+        { text: "Khối lượng kiến thức lớn", score: 2 },
+        { text: "Áp lực tiến độ", score: 2 },
+        { text: "Phải liên tục tự học", score: 1 },
+        { text: "Chưa biết rõ giá trị mang lại", score: 0 },
+      ]
+    },
+    {
+      id: 15,
+      text: "Nếu sau 1 năm bạn chưa đạt mức mong muốn",
+      options: [
+        { text: "Đây là quá trình bình thường", score: 3 },
+        { text: "Cần xem lại cách học", score: 2 },
+        { text: "Cân nhắc điều chỉnh vai trò", score: 1 },
+        { text: "Xem lại định hướng nghề", score: 0 },
+      ]
+    },
+    {
+      id: 16,
+      text: "Với nghề ERP Consultant, bạn thấy",
+      options: [
+        { text: "Khó nhưng tích lũy theo thời gian", score: 3 },
+        { text: "Càng hiểu sâu càng giá trị", score: 2 },
+        { text: "Phụ thuộc nhiều vào môi trường", score: 1 },
+        { text: "Chỉ phù hợp với một số người", score: 0 },
+      ]
+    },
+    {
+      id: 17,
+      text: "Khi bị yêu cầu làm lại nhiều lần",
+      options: [
+        { text: "Xem đó là cách chuẩn hóa", score: 3 },
+        { text: "Cần thời gian quen nhịp", score: 2 },
+        { text: "Dễ mệt nếu lặp lại", score: 1 },
+        { text: "Mong có phạm vi rõ hơn", score: 0 },
+      ]
+    },
+    {
+      id: 18,
+      text: "Nếu chọn lại lần nữa",
+      options: [
+        { text: "Vẫn chọn ERP Consultant", score: 3 },
+        { text: "Cân nhắc kỹ hơn", score: 2 },
+        { text: "Chọn hướng ít áp lực hơn", score: 1 },
+        { text: "Chưa chắc", score: 0 },
+      ]
+    },
+  ];
+
+  // =====================
+  // TIỆN ÍCH
+  // =====================
+  function shuffle(arr){
+    const a = arr.slice();
+    for(let i=a.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [a[i],a[j]]=[a[j],a[i]];
+    }
+    return a;
+  }
+
+  function nowISO(){
+    const d = new Date();
+    const pad = n => String(n).padStart(2,'0');
+    return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+  }
+
+  function loadSubs(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); }
+    catch(e){ return []; }
+  }
+  function saveSubs(list){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+  }
+
+  function classify(score, maxScore){
+    const pct = (score / maxScore) * 100;
+    if(pct >= 75) return { label: "Nên giữ/đào tạo", color: "#67e8a5" };
+    if(pct >= 55) return { label: "Giữ có điều kiện (mốc cắt sớm)", color: "#ffd28a" };
+    return { label: "Rủi ro cao (cân nhắc dừng)", color: "#ff6a6a" };
+  }
+
+  // =====================
+  // RENDER CÂU HỎI: trộn đáp án + đảo nhãn A/B/C/D
+  // =====================
+  const LABELS = ['A','B','C','D'];
+  const questionContainer = document.getElementById('questionContainer');
+  const renderState = { mapping: {} }; // mapping[questionId] = [{label, optIndex, text, score}]
+
+  function renderQuestions(){
+    questionContainer.innerHTML = "";
+    renderState.mapping = {};
+
+    QUESTIONS.forEach(q => {
+      const qDiv = document.createElement('div');
+      qDiv.className = 'q';
+
+      const h = document.createElement('h3');
+      h.textContent = `Câu ${q.id}. ${q.text}`;
+      qDiv.appendChild(h);
+
+      // shuffle options and labels
+      const opts = shuffle(q.options.map((o, idx) => ({...o, optIndex: idx})));
+      const labels = shuffle(LABELS);
+      const map = opts.map((o,i)=>({label: labels[i], optIndex: o.optIndex, text:o.text, score:o.score}));
+      renderState.mapping[q.id] = map;
+
+      map.forEach((m, i) => {
+        const opt = document.createElement('label');
+        opt.className = 'opt';
+
+        const badge = document.createElement('div');
+        badge.className = 'badge';
+        badge.textContent = m.label;
+
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = `q_${q.id}`;
+        radio.value = String(m.optIndex); // store original option index
+
+        const txt = document.createElement('div');
+        txt.innerHTML = `<div>${m.text}</div>`;
+
+        opt.appendChild(radio);
+        opt.appendChild(badge);
+        opt.appendChild(txt);
+
+        qDiv.appendChild(opt);
+      });
+
+      questionContainer.appendChild(qDiv);
+    });
+  }
+
+  // =====================
+  // SUBMIT
+  // =====================
+  const submitMsg = document.getElementById('submitMsg');
+
+  function collectAnswers(){
+    const answers = [];
+    let missing = [];
+
+    QUESTIONS.forEach(q => {
+      const checked = document.querySelector(`input[name="q_${q.id}"]:checked`);
+      if(!checked){ missing.push(q.id); return; }
+      const optIndex = Number(checked.value);
+      const chosen = q.options[optIndex];
+      answers.push({ qid: q.id, optionIndex: optIndex, optionText: chosen.text, score: chosen.score });
+    });
+
+    return { answers, missing };
+  }
+
+  function maxScore(){
+    return QUESTIONS.reduce((sum,q)=> sum + Math.max(...q.options.map(o=>o.score)), 0);
+  }
+
+  document.getElementById('btnSubmit').addEventListener('click', () => {
+    submitMsg.textContent = "";
+    const name = document.getElementById('candidateName').value.trim();
+    const email = document.getElementById('candidateEmail').value.trim();
+
+    if(!name){
+      submitMsg.innerHTML = '<span class="warn">Vui lòng nhập Họ tên/Mã ứng viên.</span>';
+      return;
+    }
+
+    const {answers, missing} = collectAnswers();
+    if(missing.length){
+      submitMsg.innerHTML = `<span class="warn">Bạn còn thiếu câu: ${missing.join(', ')}. Vui lòng chọn đủ.</span>`;
+      return;
+    }
+
+    const score = answers.reduce((s,a)=>s+a.score,0);
+    const mx = maxScore();
+    const cls = classify(score, mx);
+
+    // Save submission
+    const subs = loadSubs();
+    subs.push({
+      ts: nowISO(),
+      candidateName: name,
+      candidateEmail: email,
+      score,
+      maxScore: mx,
+      classification: cls.label,
+      answers
+    });
+    saveSubs(subs);
+
+    submitMsg.innerHTML = `<span style="color:${cls.color}; font-weight:800">Đã lưu.</span> Điểm tham khảo: <b>${score}/${mx}</b> — <b>${cls.label}</b>.`;
+
+    // reset for next candidate
+    document.getElementById('candidateName').value = "";
+    document.getElementById('candidateEmail').value = "";
+    document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+
+    // refresh admin table if logged in
+    if(isAdmin){ renderAdminTable(); }
+  });
+
+  document.getElementById('btnReset').addEventListener('click', () => {
+    document.querySelectorAll('input[type=radio]').forEach(r=>r.checked=false);
+    submitMsg.textContent = "";
+  });
+
+  // =====================
+  // ADMIN
+  // =====================
+  const adminCard = document.getElementById('adminCard');
+  const adminLogin = document.getElementById('adminLogin');
+  const adminPanel = document.getElementById('adminPanel');
+  const loginMsg = document.getElementById('loginMsg');
+  let isAdmin = false;
+
+  document.getElementById('btnAdmin').addEventListener('click', () => {
+    adminCard.classList.remove('hidden');
+    loginMsg.textContent = "";
+  });
+
+  document.getElementById('btnCloseAdmin').addEventListener('click', () => {
+    adminCard.classList.add('hidden');
+  });
+
+  document.getElementById('btnLogin').addEventListener('click', () => {
+    const pass = document.getElementById('adminPass').value;
+    if(pass === ADMIN_PASSWORD){
+      isAdmin = true;
+      adminLogin.classList.add('hidden');
+      adminPanel.classList.remove('hidden');
+      renderAdminTable();
+    } else {
+      loginMsg.innerHTML = '<span class="warn">Sai mật khẩu.</span>';
+    }
+  });
+
+  document.getElementById('btnLogout').addEventListener('click', () => {
+    isAdmin = false;
+    document.getElementById('adminPass').value = "";
+    adminPanel.classList.add('hidden');
+    adminLogin.classList.remove('hidden');
+    loginMsg.textContent = "";
+  });
+
+  function renderAdminTable(){
+    const subs = loadSubs();
+    document.getElementById('countSub').textContent = String(subs.length);
+    const tbody = document.querySelector('#resultTable tbody');
+    tbody.innerHTML = "";
+
+    subs.slice().reverse().forEach(s => {
+      const tr = document.createElement('tr');
+      const detail = s.answers.map(a => `Q${a.qid}:${a.optionText}`).join(' | ');
+      tr.innerHTML = `
+        <td class="mono">${s.ts}</td>
+        <td>${escapeHtml(s.candidateName)}</td>
+        <td>${escapeHtml(s.candidateEmail||'')}</td>
+        <td><b>${s.score}/${s.maxScore}</b></td>
+        <td><span style="font-weight:800">${escapeHtml(s.classification)}</span></td>
+        <td style="min-width:380px">${escapeHtml(detail)}</td>
+      `;
+      tbody.appendChild(tr);
+    });
+  }
+
+  function escapeHtml(str){
+    return String(str)
+      .replaceAll('&','&amp;')
+      .replaceAll('<','&lt;')
+      .replaceAll('>','&gt;')
+      .replaceAll('"','&quot;')
+      .replaceAll("'",'&#039;');
+  }
+
+  // Export CSV
+  document.getElementById('btnExport').addEventListener('click', () => {
+    const subs = loadSubs();
+    if(!subs.length){ alert('Chưa có dữ liệu.'); return; }
+
+    const header = [
+      'Timestamp','Candidate','Email','Score','MaxScore','Classification',
+      ...QUESTIONS.map(q=>`Q${q.id}`)
+    ];
+
+    const rows = subs.map(s => {
+      const ansMap = new Map(s.answers.map(a=>[a.qid, a.optionText]));
+      const row = [s.ts, s.candidateName, s.candidateEmail||'', s.score, s.maxScore, s.classification];
+      QUESTIONS.forEach(q => row.push(ansMap.get(q.id) || ''));
+      return row;
+    });
+
+    const csv = [header, ...rows].map(r => r.map(csvEscape).join(',')).join('\n');
+
+    const blob = new Blob(["\ufeff" + csv], { type: 'text/csv;charset=utf-8;' }); // BOM for Excel UTF-8
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `erp_survey_${new Date().toISOString().slice(0,10)}.csv`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  function csvEscape(v){
+    const s = String(v ?? '');
+    if(/[\n\r,\"]/g.test(s)) return '"' + s.replaceAll('"','""') + '"';
+    return s;
+  }
+
+  // Clear data
+  document.getElementById('btnClear').addEventListener('click', () => {
+    if(!confirm('Xoá toàn bộ dữ liệu đã lưu trên thiết bị này?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    renderAdminTable();
+  });
+
+  // Init
+  renderQuestions();
+</script>
+</body>
+</html>
